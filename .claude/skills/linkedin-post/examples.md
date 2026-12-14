@@ -21,7 +21,7 @@ It works until someone renames "Q3 Diligence" mid-quarter. The earlier months st
 
 The numbers were never the problem. The labels were. A project name is written for humans and drifts. A client code is written for the ledger and does not.
 
-We built Parle so every project carries its own code, and that code travels into the usage export. Budget, code, ledger, GL, with no join in the middle.
+We built Parlé so every project carries its own code, and that code travels into the usage export. Budget, code, ledger, GL, with no join in the middle.
 
 How does your firm tie AI spend back to an engagement code today?
 
@@ -34,7 +34,7 @@ Full write-up: https://parlehub.com/blog/2026/08/12/a-project-name-is-not-a-clie
 ```
 
 Why it works: the hook is two short lines and the first is a complete thought; the body
-holds one idea; Parle appears once, in the last third, as an answer; the question is
+holds one idea; Parlé appears once, in the last third, as an answer; the question is
 answerable from the reader's own job.
 
 ## What was cut, and why

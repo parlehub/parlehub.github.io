@@ -4,8 +4,8 @@ title: "Meetings That Belong to the Project, Not to Someone's Calendar"
 date: 2026-12-01 10:00:00 -0400
 categories: [Product News, Project IQ, Meetings]
 tags: [project-iq, meetings, transcripts, notes, professional-services, parlehub]
-author: Parle Team
-description: "Parle turns a meeting into a project record with its attendees, series, transcript or notes, and lets the team talk about it in a conversation."
+author: Parlé Team
+description: "Parlé turns a meeting into a project record with its attendees, series, transcript or notes, and lets the team talk about it in a conversation."
 ---
 
 *Part 2 of Project IQ series. A meeting is the place where most projects actually get decided, and most of it is stored in the calendar of whoever organized it.*
@@ -50,9 +50,9 @@ Because the record has structure, the answers are better than a search across te
 
 **Visibility follows the project.** A meeting is visible to the people who can see its project. A meeting attached to a restricted project is not visible to a member outside it.
 
-**The content stays where it is allowed to.** Project IQ stores pointers and metadata about a meeting. When Parle quotes a passage, it reads the content live with the permissions of the person asking.
+**The content stays where it is allowed to.** Project IQ stores pointers and metadata about a meeting. When Parlé quotes a passage, it reads the content live with the permissions of the person asking.
 
-**Deleting means deleting.** A meeting can be removed, and Parle remembers that it was removed so that it is not quietly brought back. The mechanism is explained in [Your data, your control](/blog/2027/01/05/your-data-your-control/).
+**Deleting means deleting.** A meeting can be removed, and Parlé remembers that it was removed so that it is not quietly brought back. The mechanism is explained in [Your data, your control](/blog/2027/01/05/your-data-your-control/).
 
 ## Availability
 

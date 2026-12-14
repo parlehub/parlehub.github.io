@@ -1,14 +1,14 @@
 ---
 layout: post
-title: "Decisions and Action Items: Suggested by Parle, Confirmed by You"
+title: "Decisions and Action Items: Suggested by Parlé, Confirmed by You"
 date: 2026-12-03 10:00:00 -0400
 categories: [Product News, Project IQ, Meetings]
 tags: [project-iq, action-items, decisions, extraction, review, parlehub]
-author: Parle Team
-description: "Parle reads a meeting's transcript or notes and proposes the decisions and action items, each linked to the passage it came from, for a person to confirm."
+author: Parlé Team
+description: "Parlé reads a meeting's transcript or notes and proposes the decisions and action items, each linked to the passage it came from, for a person to confirm."
 ---
 
-*Part 3 of Project IQ series. Writing up a meeting is the task everyone agrees matters and nobody wants. Parle drafts it; you decide what counts.*
+*Part 3 of Project IQ series. Writing up a meeting is the task everyone agrees matters and nobody wants. Parlé drafts it; you decide what counts.*
 
 The minutes of a meeting are valuable for exactly one reason: someone can later point at them. That value is lost the moment the write-up is late, partial or skipped, and in most teams it is all three. The person who volunteers to take notes is rarely the person who owns the follow-up, and the follow-up depends on the notes.
 
@@ -28,15 +28,15 @@ One person writes the minutes, usually the most junior person in the room, and u
 
 A decision made at minute forty is a sentence in a transcript. It never becomes a record, so it cannot be found, cited or contradicted.
 
-## What Parle proposes
+## What Parlé proposes
 
-When a meeting's transcript or notes arrive on a project, Parle can read them and **suggest** the decisions and action items they contain. Each suggestion carries:
+When a meeting's transcript or notes arrive on a project, Parlé can read them and **suggest** the decisions and action items they contain. Each suggestion carries:
 
 **A link to the exact passage.** The suggestion points at the stretch of the transcript it came from, so confirming it takes seconds and so a skeptic can check it.
 
 **A confidence.** Suggestions below a confidence threshold are dropped, not shown with a warning.
 
-**An owner, only when there is one.** Owners and deciders are matched against the meeting's attendees and the project's members. If the transcript names someone Parle cannot match, the item is left **unassigned**. Parle does not invent a person, and the model never supplies a user.
+**An owner, only when there is one.** Owners and deciders are matched against the meeting's attendees and the project's members. If the transcript names someone Parlé cannot match, the item is left **unassigned**. Parlé does not invent a person, and the model never supplies a user.
 
 **A date, only when it is plausible.** A due date has to fall between the meeting and a year later, or it is left empty.
 
@@ -48,9 +48,9 @@ A transcript is text from a room full of people, and anyone can say anything in 
 
 ## You decide when it runs
 
-Suggesting decisions and actions is **off by default**. An administrator with the right to manage the organization's skills turns it on. It works only on content that arrives **after** it is switched on; Parle does not go back and process your history unless you ask. Switching it off stops new runs and leaves everything already confirmed in place.
+Suggesting decisions and actions is **off by default**. An administrator with the right to manage the organization's skills turns it on. It works only on content that arrives **after** it is switched on; Parlé does not go back and process your history unless you ask. Switching it off stops new runs and leaves everything already confirmed in place.
 
-The work is paid for by the project, like any other model use. Each run is checked against the project's budget before it starts, and Parle uses the project's cheapest allowed model that is capable enough for the job, inside the model policy the organization has set.
+The work is paid for by the project, like any other model use. Each run is checked against the project's budget before it starts, and Parlé uses the project's cheapest allowed model that is capable enough for the job, inside the model policy the organization has set.
 
 You can also add a decision or an action by hand from the meeting page, anchored to the passage you select, so the records do not depend on the suggestions at all.
 

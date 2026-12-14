@@ -1,9 +1,9 @@
 ---
 name: linkedin-post
-description: Turn a Parle blog post (a file in _posts/ or a blog URL) into LinkedIn post drafts with a hook, body, payoff, and closing question or call to action. Use when asked to promote, repurpose, summarize, or "post to LinkedIn" about a blog post, or for phrases like "LinkedIn version of this post", "turn this article into a LinkedIn post", or "format this for LinkedIn". Not for writing the blog post itself (use blog-post) and not for LinkedIn posts that have no source post.
+description: Turn a Parlé blog post (a file in _posts/ or a blog URL) into LinkedIn post drafts with a hook, body, payoff, and closing question or call to action. Use when asked to promote, repurpose, summarize, or "post to LinkedIn" about a blog post, or for phrases like "LinkedIn version of this post", "turn this article into a LinkedIn post", or "format this for LinkedIn". Not for writing the blog post itself (use blog-post) and not for LinkedIn posts that have no source post.
 ---
 
-# Turning a Parle blog post into a LinkedIn post
+# Turning a Parlé blog post into a LinkedIn post
 
 Input: one post from `_posts/` (or its URL). Output: **three** draft LinkedIn posts in the
 chat, each built on a different hook angle, plus a recommendation of which to publish.
@@ -51,13 +51,13 @@ Same reader as the blog: an enterprise buyer (CIO, IT director, finance or FinOp
 engineering manager, security or compliance owner) who feels the problem but lacks the
 vocabulary. LinkedIn changes the format, not the reader or the voice.
 
-- Confident, plain, declarative. "We" is Parle; "you" is the reader's org.
+- Confident, plain, declarative. "We" is Parlé; "you" is the reader's org.
 - First person plural or observational. Do not invent first-person anecdotes ("I spoke to
   a CFO who...") that did not happen. Micro-personas from the blog post are fine because
   they are labelled illustrations.
-- Product is the payoff, never the premise. At most one mention of **Parle**, in the last
+- Product is the payoff, never the premise. At most one mention of **Parlé**, in the last
   third, and it may be omitted entirely if the idea stands alone. The naming rule from
-  `CLAUDE.md` applies: the product is **Parle**, never "ParleHub".
+  `CLAUDE.md` applies: the product is **Parlé**, never "ParleHub".
 - No hype adjectives (revolutionary, game-changing, cutting-edge, seamless, supercharge,
   unlock). No "In today's fast-paced world". No "I'm thrilled to announce".
 
@@ -87,7 +87,7 @@ structure is a numbered set of three and each item is under ten words. Maximum o
 post.
 
 **3. Payoff (1 to 2 lines).** The sentence a reader would repeat to a colleague. It is
-the reframe or the post's one-line punch close, rewritten for a cold reader. If Parle
+the reframe or the post's one-line punch close, rewritten for a cold reader. If Parlé
 appears, it appears here as the answer, one sentence, a capability and not a pitch.
 
 **4. Close (one line).** A question that a practitioner can answer from their own job in a
@@ -123,7 +123,7 @@ End the post with 3 hashtags at most, last line, specific rather than generic
 
 LinkedIn is public and permanent, and older blog posts contain known product errors.
 Do not inherit a claim just because the blog made it. Check every sentence that describes
-what Parle does against `CLAUDE.md` (the **[LIVE] / [SHIPPED] / [ROADMAP]** legend) and the
+what Parlé does against `CLAUDE.md` (the **[LIVE] / [SHIPPED] / [ROADMAP]** legend) and the
 "Claims the existing posts got wrong" table in `.claude/skills/blog-post/SKILL.md`.
 
 If a sentence describes a capability that `CLAUDE.md` does not cover (for example agents,
@@ -139,8 +139,8 @@ you cannot reach the repo, say that and ask the user to confirm instead of guess
 Non-negotiable:
 
 - Never present a **[ROADMAP]** item as available. Never mention SAML.
-- Two model-access modes exist and both are live: bring your own keys, or models Parle
-  hosts charged by consumption. Never write that Parle is BYOK-only, never "we resell
+- Two model-access modes exist and both are live: bring your own keys, or models Parlé
+  hosts charged by consumption. Never write that Parlé is BYOK-only, never "we resell
   tokens", never name a specific hosted model.
 - Budgets **hard-block**; they do not throttle or reroute. No "dynamic model routing".
 - No SOC 2 claims of any kind. No SIEM export, audit API or webhook (the Org Admin audit view and CSV / JSON export on Business and above are real). The audit log is "enforced at the core
@@ -156,7 +156,7 @@ If you soften or drop a claim, say so in the hand-off.
 
 For each draft, confirm: hook is under ~140 characters and stands alone; one idea only;
 a reader who stops after the hook still got a complete thought; payoff is quotable; close
-is answerable in a sentence; no Markdown syntax; no em dashes; at most one Parle mention,
+is answerable in a sentence; no Markdown syntax; no em dashes; at most one Parlé mention,
 none in the first two thirds; 3 hashtags or fewer; no URL in the body; the first-comment
 URL is correct; the three variants use three different angles.
 
