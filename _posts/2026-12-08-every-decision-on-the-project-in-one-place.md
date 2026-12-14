@@ -4,7 +4,7 @@ title: "The Decision Register: Every Decision on the Project, and Where It Came 
 date: 2026-12-08 10:00:00 -0400
 categories: [Product News, Project IQ, Project Delivery]
 tags: [project-iq, decisions, decision-register, scope, professional-services, parlehub]
-author: Parle Team
+author: Parlé Team
 description: "One page lists every decision on a project with its date, who made it and a link to the transcript or chat message, so a scope question has an answer."
 ---
 
@@ -30,7 +30,7 @@ Decisions made in a conversation sit between jokes and status updates. The threa
 
 With Project IQ, every decision on a project is a **record**: the statement, the date, who decided, and a link to where it came from, whether that is a stretch of a meeting transcript or a message in a project conversation. The **decision register** is the project's list of them, found in the **Work** tab alongside meetings, tasks and the timeline.
 
-Decisions get there from two directions. People record them directly, from a meeting page or a conversation. And Parle can [suggest them from a transcript](/blog/2026/12/03/decisions-and-actions-suggested-never-assumed/), which a person confirms. Confirmed and suggested decisions are shown differently, so the register never presents a guess as an agreement.
+Decisions get there from two directions. People record them directly, from a meeting page or a conversation. And Parlé can [suggest them from a transcript](/blog/2026/12/03/decisions-and-actions-suggested-never-assumed/), which a person confirms. Confirmed and suggested decisions are shown differently, so the register never presents a guess as an agreement.
 
 This is the point of connecting the pieces. A decision in the register is not an isolated line; it is linked to the meeting where it was made, the people who attended, and the project it governs.
 
@@ -38,7 +38,7 @@ This is the point of connecting the pieces. A decision in the register is not an
 
 **What did we decide about X?** The register is the first place to look, and it is the first place the assistant looks. Ask the project's assistant "what did we decide about the rollout date" and it answers from the decision records and cites them, rather than paraphrasing a search across everything.
 
-**Who decided that?** Each record names the decider, matched to the people who were actually in the meeting or on the project. Where the decider was an external attendee who is not a Parle user, that is recorded as well.
+**Who decided that?** Each record names the decider, matched to the people who were actually in the meeting or on the project. Where the decider was an external attendee who is not a Parlé user, that is recorded as well.
 
 **Can I see the original?** Every record links back to its source. Opening it takes you to the passage, read with your own access, so the register never reveals more than you were already allowed to see.
 
