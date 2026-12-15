@@ -103,9 +103,9 @@ auditable — rather than spread across individual accounts under terms nobody r
 
 ## Plans
 
-- **Team** — $6 per seat per month. 10 seats, 10 projects, Enterprise SSO.
+- **Team** — $6 per seat per month. 10 seats, 10 projects.
 - **Business** — $12 per seat per month, 10-seat minimum. Unlimited seats and projects, private
-  (restricted) projects, SharePoint or Google Drive storage or 1 GB/seat managed, Enterprise SSO,
+  (restricted) projects, SharePoint or Google Drive storage or 500MB/seat managed, Enterprise SSO,
   Auto model routing.
 - **Business Elite** — $38 per seat per month, 20-seat minimum. Everything in Business, plus
   organization knowledge, Research Tasks, Live Artifacts and Microsoft Teams.
