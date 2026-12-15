@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Meeting Briefs: Get Caught Up and Walk In Ready"
-date: 2026-12-15 10:00:00 -0400
+date: 2026-12-15 01:00:00 -0400
 categories: [Product News, Project IQ, Meetings]
 tags: [project-iq, meeting-brief, preparation, professional-services, parlehub]
 author: Parle Team
