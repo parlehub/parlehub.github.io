@@ -6,20 +6,7 @@ permalink: /subprocessors/
 <!doctype html>
 <html class="dark" lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-K1NCXZH6M5"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-K1NCXZH6M5");
-    </script>
+    <script src="/assets/consent.js" defer></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Sub-processors | Parlé</title>
@@ -148,7 +135,7 @@ permalink: /subprocessors/
           Sub-processor Register
         </h1>
         <p class="font-mono text-sm text-parchment-dim mt-4">
-          Last updated December 15, 2026
+          Last updated December 16, 2026
         </p>
       </section>
 
@@ -170,11 +157,6 @@ permalink: /subprocessors/
             >Providers you connect</a
           >
           <a
-            href="#planned"
-            class="block py-1 text-parchment-dim hover:text-verdigris transition-colors"
-            >Planned changes</a
-          >
-          <a
             href="#notice"
             class="block py-1 text-parchment-dim hover:text-verdigris transition-colors"
             >Change notices</a
@@ -194,7 +176,7 @@ permalink: /subprocessors/
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Microsoft Azure</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Cloud hosting: compute, database, file storage, secrets management, networking.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Customer Content, as stored and processed by the Service.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Hosting the Service.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States</td></tr>
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Microsoft Azure AI Foundry</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Parlé-hosted AI models.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">For organizations that use models we host (Managed or Hybrid access): conversation content, project context and tool output. Also, where the relevant settings are on: a truncated copy of a chat prompt for classification (when the organization’s “Classify prompts with” setting is Parlé, the default); the message a person clicks “Remember this” on and the one before it; and text extracted from contract documents, meeting transcripts and shared items for work-graph suggestions.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Generating the assistant’s response; labelling each prompt by kind of work; suggesting facts to remember, which a person confirms before anything is saved.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States (Central US)</td></tr>
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Microsoft Azure AI Speech</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Voice dictation in the chat box.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Audio of what a person dictates while the microphone is on, streamed from their browser to Azure. Parlé stores no audio or transcript and sends no organization or user identifier.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Letting a person dictate instead of type. Reached only when the organization’s plan includes voice input and its administrator has left it on.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States</td></tr>
-<tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Microsoft Azure Communication Services</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Transactional email.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Recipient email address; invite and notification content.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Sending account, invite and notification email.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States</td></tr>
+<tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Mailgun (Sinch)</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Transactional email.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Recipient email address; subject; invite and notification content.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Sending account, invite and notification email.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States</td></tr>
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">OpenAI</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Embeddings API.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Text of project files, messages and organization-knowledge documents, and remembered facts.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Powering semantic search and comparing suggested facts with a project’s remembered facts.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Vendor-operated</td></tr>
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Anthropic</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Model inference for Research Tasks only (never chat).</td><td class="px-4 py-3 align-top border-t border-ink-line/60">The task’s brief, the content its steps read (project files, organization knowledge, web results, tool output) and the findings it writes.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Carrying out a Research Task when its tier selects a Claude model. Reached only when the organization setting “Research Tasks may use AI models hosted outside Microsoft Azure” is on. It is on by default for organizations created since September 30, 2026, and off for earlier ones; an organization administrator can change it at any time.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">United States</td></tr>
 <tr><td class="px-4 py-3 align-top border-t border-ink-line/60"><strong class="text-parchment">Brave Software</strong></td><td class="px-4 py-3 align-top border-t border-ink-line/60">Web search API.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">The search query the model writes, which may contain fragments of conversation or of a Research Task’s request. No organization, user or task identifier.</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Returning web results to an agent using the Web Search skill, or to a Research Task’s web step. Reached only when an organization administrator has switched the skill on (off by default).</td><td class="px-4 py-3 align-top border-t border-ink-line/60">Vendor-operated</td></tr>
@@ -220,11 +202,6 @@ permalink: /subprocessors/
                 </tbody>
               </table>
             </div>
-          </section>
-
-          <section id="planned" class="space-y-3 scroll-mt-24">
-            <h2 class="font-display text-display-sm text-parchment">Planned changes</h2>
-            <p>We plan to move transactional email from Azure Communication Services to Mailgun (a Sinch company). Recipient email addresses and invite and notification content would go to Mailgun, which is configured not to retain message bodies. Mailgun will not be used for customer email until at least 30 days after this notice and until our data processing agreement with it is in place.</p>
           </section>
 
           <section id="notice" class="space-y-3 scroll-mt-24">
@@ -298,6 +275,7 @@ permalink: /subprocessors/
             <a href="/dpa/" class="hover:text-parchment transition-colors"
               >DPA</a
             >
+            <button type="button" data-cookie-settings class="hover:text-parchment transition-colors">Cookie settings</button>
             <a href="/contact/" class="hover:text-parchment transition-colors">Contact</a>
           </nav>
         </div>
