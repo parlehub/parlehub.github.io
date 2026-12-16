@@ -142,7 +142,7 @@ redirect_from:
           Privacy Policy
         </h1>
         <p class="font-mono text-sm text-parchment-dim mt-4">
-          Effective July 14, 2026 · Updated October 10, 2026
+          Effective July 14, 2026 · Updated December 15, 2026
         </p>
       </section>
 
@@ -299,10 +299,15 @@ redirect_from:
                 browser/device type, and timestamps.
               </li>
               <li>
-                <strong class="text-parchment">Cookies:</strong> we use
-                functional, HttpOnly session cookies to keep you signed in. We
-                don't use third-party advertising or cross-site tracking
-                cookies.
+                <strong class="text-parchment">Cookies &amp; analytics:</strong>
+                we use functional, HttpOnly session cookies to keep you signed
+                in. We use Google Analytics to understand how our site and web
+                app are used. On this marketing site it sets analytics cookies
+                and collects page views and approximate device and location
+                data. In the web app we send it only anonymized page-route
+                templates, never identifiers, content, or other personal
+                information. We don't use advertising cookies or cross-site
+                tracking.
               </li>
             </ul>
           </section>
@@ -342,8 +347,22 @@ redirect_from:
               <li>
                 <strong class="text-parchment">Infrastructure providers</strong>
                 — the Service runs on Microsoft Azure (database, file storage,
-                secrets management, hosting, and transactional email delivery),
-                which processes data on our behalf to operate the Service.
+                secrets management, hosting, the AI models we host, voice
+                dictation, and transactional email delivery), which processes
+                data on our behalf to operate the Service.
+              </li>
+              <li>
+                <strong class="text-parchment">Other service providers</strong>
+                — OpenAI, which creates the embeddings behind semantic search;
+                Brave Software, for web search, only where an administrator has
+                switched that on; Anthropic, for Research Tasks, where the
+                organization's setting allows models hosted outside Azure (on by
+                default for newer organizations, and administrators can turn it
+                off); and
+                Google, for analytics. Each receives only what that function
+                needs. Our
+                <a href="/subprocessors/" class="text-primary hover:text-primary-bright">Sub-processor Register</a>
+                lists every one, with what it receives and why.
               </li>
               <li>
                 <strong class="text-parchment">Payment processing</strong> —
@@ -384,21 +403,49 @@ redirect_from:
               5. AI Model Providers
             </h2>
             <p>
-              When you send a message in the Service, its content is transmitted
-              to whichever AI model provider your organization has configured
-              for that project — currently Anthropic, OpenAI, Google, or Azure
-              OpenAI — in order to generate a response. We only send content to
-              a provider your organization has actually connected; we don't
-              route your conversations to providers you haven't configured. That
-              provider processes the content under its own privacy and data-use
-              terms in addition to this policy, which we encourage you to
-              review, particularly if your organization supplies its own API
-              keys (see our
+              When you send a message in the Service, its content is
+              transmitted to an AI model to generate a response. There are two
+              ways your organization can provide that model, and it can use
+              either or both:
+            </p>
+            <ul class="list-disc pl-6 space-y-2">
+              <li>
+                <strong class="text-parchment">Your own keys.</strong> Your
+                organization connects its own account with Anthropic, OpenAI,
+                Google (Gemini API or Vertex AI), or Azure OpenAI. Content goes
+                to that provider, which processes it under its own privacy and
+                data-use terms and your organization's own agreement with it.
+                We don't route conversations to a provider your organization
+                hasn't connected.
+              </li>
+              <li>
+                <strong class="text-parchment">Models we host.</strong> No
+                provider account is needed. The models run on Microsoft Azure AI
+                Foundry under our own account, and Microsoft processes the
+                content on our behalf as one of our sub-processors.
+              </li>
+            </ul>
+            <p>
+              A few features use a model we host even when your organization
+              uses its own keys for chat: classifying a prompt by kind of work
+              (an organization can choose a different model for this),
+              suggesting facts when someone clicks "Remember this", and Research
+              Tasks. Research Tasks may use a model hosted outside Azure (from
+              Anthropic) when an organization setting allows it. That setting
+              is on by default for organizations created since September 30,
+              2026, and an administrator can turn it off. See our
+              <a
+                href="/subprocessors/"
+                class="text-primary hover:text-primary-bright"
+                >Sub-processor Register</a
+              >
+              for what each receives, and our
               <a
                 href="/terms/#byok"
                 class="text-primary hover:text-primary-bright"
                 >Terms, Section 5</a
-              >).
+              >
+              for the terms on using your own keys.
             </p>
           </section>
 
@@ -474,7 +521,12 @@ redirect_from:
               information we collect directly to operate our own business
               relationship with you (such as billing contacts and marketing-site
               inquiries), ParleHub LLC acts as the controller. If your organization
-              requires a data processing agreement, contact
+              requires a data processing agreement, our
+              <a href="/dpa/" class="text-primary hover:text-primary-bright">Data Processing Agreement</a> already applies
+              to Your Content and forms part of the Terms, and the third parties
+              involved are listed in our
+              <a href="/subprocessors/" class="text-primary hover:text-primary-bright">Sub-processor Register</a>. For a
+              countersigned copy, contact
               <a
                 href="mailto:legal@parlehub.com"
                 class="text-primary hover:text-primary-bright"
@@ -639,6 +691,9 @@ redirect_from:
             >
             <a href="/privacy/" class="text-parchment transition-colors"
               >Privacy</a
+            >
+            <a href="/dpa/" class="hover:text-parchment transition-colors"
+              >DPA</a
             >
             <a href="/contact/" class="hover:text-parchment transition-colors">Contact</a>
           </nav>

@@ -145,6 +145,11 @@ earn more when a customer uses more tokens.
   organizations using the service.
 - [Privacy Policy](https://parlehub.com/privacy/): What data is collected, how it is used, who it is
   shared with, and privacy rights.
+- [Data Processing Agreement](https://parlehub.com/dpa/): How ParleHub LLC processes customer content
+  as a processor: sub-processors, security measures, 72-hour breach notice, deletion and return, and
+  international transfer terms. Forms part of the Terms of Service.
+- [Sub-processor Register](https://parlehub.com/subprocessors/): The third parties that process
+  customer content, what each receives and why, and how 30 days' notice of changes is given.
 
 ## Blog posts
 
