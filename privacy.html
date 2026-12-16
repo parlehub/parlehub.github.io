@@ -9,20 +9,7 @@ redirect_from:
 <!doctype html>
 <html class="dark" lang="en">
   <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-K1NCXZH6M5"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-
-      gtag("config", "G-K1NCXZH6M5");
-    </script>
+    <script src="/assets/consent.js" defer></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Privacy Policy | Parlé</title>
@@ -312,9 +299,11 @@ redirect_from:
                 <strong class="text-parchment">Cookies &amp; analytics:</strong>
                 we use functional, HttpOnly session cookies to keep you signed
                 in. We use Google Analytics to understand how our site and web
-                app are used. On this marketing site it sets analytics cookies
-                and collects page views and approximate device and location
-                data. In the web app we send it only anonymized page-route
+                app are used. On this marketing site it is loaded only if you
+                accept analytics cookies; it then collects page views and
+                approximate device and location data. You can change your
+                choice at any time with "Cookie settings" at the foot of the
+                page. In the web app we send it only anonymized page-route
                 templates, never identifiers, content, or other personal
                 information. We don't use advertising cookies or cross-site
                 tracking.
@@ -357,8 +346,8 @@ redirect_from:
               <li>
                 <strong class="text-parchment">Infrastructure providers</strong>
                 — the Service runs on Microsoft Azure (database, file storage,
-                secrets management, hosting, the AI models we host, voice
-                dictation, and transactional email delivery), which processes
+                secrets management, hosting, the AI models we host, and voice
+                dictation), which processes
                 data on our behalf to operate the Service.
               </li>
               <li>
@@ -369,8 +358,9 @@ redirect_from:
                 organization's setting allows models hosted outside Azure (on by
                 default for newer organizations, and administrators can turn it
                 off); and
-                Google, for analytics. Each receives only what that function
-                needs. Our
+                Google, for analytics. Mailgun (a Sinch company) delivers our
+                account, invite and notification email from servers in the
+                European Union. Each receives only what that function needs. Our
                 <a href="/subprocessors/" class="text-primary hover:text-primary-bright">Sub-processor Register</a>
                 lists every one, with what it receives and why.
               </li>
@@ -489,7 +479,10 @@ redirect_from:
               on an append-only basis for as long as your organization's account
               is active, to preserve an accurate compliance record, and are not
               individually editable or deletable. When your organization closes
-              its account, we delete or anonymize personal information within a
+              its account, Your Content is returned and deleted on the
+              timetable in section 8 of our
+              <a href="/dpa/#deletion" class="text-primary hover:text-primary-bright">Data Processing Agreement</a>.
+              Other personal information is deleted or anonymized within a
               reasonable period, except where retention is required for legal,
               security, or legitimate business purposes (such as billing
               records).
@@ -705,6 +698,7 @@ redirect_from:
             <a href="/dpa/" class="hover:text-parchment transition-colors"
               >DPA</a
             >
+            <button type="button" data-cookie-settings class="hover:text-parchment transition-colors">Cookie settings</button>
             <a href="/contact/" class="hover:text-parchment transition-colors">Contact</a>
           </nav>
         </div>

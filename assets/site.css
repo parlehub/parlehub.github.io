@@ -257,3 +257,56 @@ body {
   background: transparent;
   padding: 0;
 }
+
+/* ---- Cookie consent banner (assets/consent.js) ---- */
+
+.consent-banner {
+  position: fixed;
+  z-index: 60;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 44rem;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #131826;
+  border: 1px solid #232a3a;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  color: #d6d0c4;
+  font-size: 0.875rem;
+}
+
+.consent-banner p {
+  flex: 1 1 18rem;
+}
+
+.consent-banner a {
+  color: #4d8eff;
+  text-decoration: underline;
+}
+
+.consent-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Both choices look the same on purpose: declining must be as easy as accepting. */
+.consent-actions button {
+  min-width: 6.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #4d8eff;
+  color: #ede8dc;
+  font-weight: 600;
+}
+
+.consent-actions button:hover,
+.consent-actions button:focus-visible {
+  background: rgba(77, 142, 255, 0.18);
+}
