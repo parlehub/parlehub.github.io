@@ -31,6 +31,7 @@ Replace it with the real date once published, then fill the metrics a week later
 | Scheduled (date?) | 2026-10-01-introducing-research-tasks | Core idea | Reversal | The most expensive AI research is the kind nobody budgeted. | ~1222 | None | First comment | | | | | | Series 1 of 3. Includes the batch-at-about-half-price line; batch was not confirmed live in production when drafted |
 | Scheduled (date?) | 2026-10-01-introducing-research-tasks | Section mini-lesson (the loop) | Named pattern | A model that marks its own homework will pass itself. | ~1258 | None | First comment | | | | | | Series 2 of 3. Batch paragraph scoped to sub-question answers on tasks with a day or more before the due date |
 | Scheduled (date?) | 2026-10-01-introducing-research-tasks | Concrete scene (limits) | Number | At 85% of its budget, a Research Task stops researching and starts writing. | ~1075 | None | First comment | | | | | | Series 3 of 3. Mentions the cost card showing what batching saved |
+| 2026-12-15 | 2026-12-15-meeting-briefs | Concrete scene | Number or scene | Ninety seconds before a client call, the invite tells you who is coming. Nothing else. | ~928 | None (confirm) | First comment (confirm) | | | | | | Variant A of 3. Other angles unused: the missing memory (reversal), the ask-around (blunt question). Fill metrics about 2026-12-22 |
 
 ## What the log has taught us
 
