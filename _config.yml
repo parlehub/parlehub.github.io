@@ -38,6 +38,16 @@ collections:
     output: true
 
 defaults:
+  # Unlisted prospect pages: kept out of sitemap.xml. jekyll-sitemap lists every
+  # static .html file too (front matter or not), so the only switch is
+  # sitemap: false, set here so the page itself needs no front matter. Each such
+  # page also carries <meta name="robots" content="noindex, nofollow">, and none
+  # is linked from the site or from llms.txt.
+  -
+    scope:
+      path: "parle-ai-os-service-firms-x7k2m9"
+    values:
+      sitemap: false
   -
     scope:
       path: ""
