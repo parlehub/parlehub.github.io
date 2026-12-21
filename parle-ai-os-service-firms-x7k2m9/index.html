@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parlé | The AI operating system for service firms</title>
+<meta name="description" content="Parlé is the AI operating system for service firms: one workspace where the team's AI work is shared, tracked by project and kept within scope.">
+<!-- WEB TEAM: keep this page out of search results. If your host allows it, also send the HTTP header "X-Robots-Tag: noindex, nofollow".
+     noindex does not make the page private: anyone with the link can open it. Please keep the firm's name out of the live URL. -->
+<meta name="robots" content="noindex, nofollow">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --midnight:#0B0E17; --panel:#121724; --line:#232a3b;
+    --parchment:#EDE9DD; --muted:#A9ADB8;
+    --blue:#2563EB; --blue-hover:#1D4FCC; --gold:#E8A33D; --gold-light:#F6D395;
+    --serif:"Fraunces",Cambria,Georgia,serif;
+    --sans:"Inter",Calibri,Arial,sans-serif;
+    --mono:"IBM Plex Mono",Consolas,monospace;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--midnight);color:var(--parchment);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-0.01em}
+  h1 em,h2 em{font-style:italic;color:var(--gold)}
+  .eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+  section{padding:88px 0}
+
+  /* Prepared-for line (text only: no logo) */
+  .prepared{display:block;width:fit-content;font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--parchment);border:1px solid var(--gold);background:rgba(232,163,61,.1);border-radius:999px;padding:7px 16px;margin-bottom:24px}
+
+  /* Shimmering gold italic phrase (falls back to solid gold) */
+  @supports ((-webkit-background-clip:text) or (background-clip:text)){
+    h1 em,h2 em{
+      background:linear-gradient(100deg,var(--gold) 0%,var(--gold) 38%,var(--gold-light) 50%,var(--gold) 62%,var(--gold) 100%);
+      background-size:250% 100%;
+      -webkit-background-clip:text;background-clip:text;
+      -webkit-text-fill-color:transparent;color:transparent;
+      animation:shimmer 5s ease-in-out infinite;
+    }
+  }
+  @keyframes shimmer{0%,20%{background-position:120% 0}80%,100%{background-position:-20% 0}}
+
+  /* Buttons */
+  .btn{position:relative;overflow:hidden;display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:8px;transition:background .2s,transform .2s var(--ease),box-shadow .2s}
+  .btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .6s var(--ease)}
+  .btn:hover,.btn:focus-visible{background:var(--blue-hover);transform:translateY(-2px);box-shadow:0 10px 28px rgba(37,99,235,.45)}
+  .btn:hover::after{left:130%}
+  .btn.pulse{animation:btnPulse 2.8s ease-in-out infinite}
+  @keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.55)}60%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
+  .btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* Scroll progress */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--gold));z-index:60}
+
+  /* Top bar */
+  header{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:rgba(11,14,23,.78);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .logo .mark{width:36px;height:36px;border-radius:8px;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .logo .mark svg{width:20px;height:20px}
+  .logo .word{font-family:var(--serif);font-weight:600;font-size:19px;letter-spacing:-0.01em;color:var(--parchment)}
+  .bar .btn{padding:10px 18px;font-size:15px}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;padding:120px 0 108px}
+  .hero .bg{position:absolute;inset:0;pointer-events:none}
+  .hero .grid{position:absolute;inset:-40px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.45;-webkit-mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%);mask-image:radial-gradient(ellipse at 30% 40%,#000 0%,transparent 70%);animation:gridDrift 24s linear infinite}
+  @keyframes gridDrift{to{transform:translate(56px,56px)}}
+  .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5}
+  .orb.o1{width:460px;height:460px;background:var(--blue);top:-120px;right:-80px;animation:float1 14s ease-in-out infinite}
+  .orb.o2{width:360px;height:360px;background:var(--gold);opacity:.22;bottom:-160px;left:10%;animation:float2 17s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-70px,60px) scale(1.12)}}
+  @keyframes float2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(90px,-50px) scale(1.15)}}
+  .hero h1{font-size:clamp(40px,6.4vw,72px);max-width:860px}
+  .hero p.sub{font-size:clamp(18px,2.2vw,22px);color:var(--muted);max-width:640px;margin:28px 0 36px}
+  .hero .wrap > *{animation:rise .9s var(--ease) both}
+  .hero .wrap > :nth-child(1){animation-delay:.05s}
+  .hero .wrap > :nth-child(2){animation-delay:.15s}
+  .hero .wrap > :nth-child(3){animation-delay:.3s}
+  .hero .wrap > :nth-child(4){animation-delay:.45s}
+  .hero .wrap > :nth-child(5){animation-delay:.6s}
+  @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+  /* Scroll reveal */
+  .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+  .js .reveal.in{opacity:1;transform:none}
+
+  /* Story */
+  .story{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .story h2{font-size:clamp(30px,4.2vw,46px);max-width:760px;margin-bottom:44px}
+  .beats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;list-style:none}
+  .beats li{position:relative;padding-top:18px;font-size:18px}
+  .beats li::before{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:var(--gold);transform-origin:0 50%}
+  .js .beats li::before{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:calc(var(--d,0s) + .2s)}
+  .js .beats li.in::before{transform:scaleX(1)}
+  .beats span{display:block;font-family:var(--mono);font-size:13px;color:var(--gold);margin-bottom:8px}
+
+  /* Pillars */
+  .pillars h2{font-size:clamp(30px,4.2vw,46px);max-width:760px;margin-bottom:48px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:32px 28px;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(37,99,235,.22),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+  .card:hover{transform:translateY(-8px);border-color:var(--blue);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(37,99,235,.35)}
+  .card:hover::before{opacity:1}
+  .card > *{position:relative}
+  .card .num{font-family:var(--mono);font-size:13px;color:var(--gold);margin-bottom:14px}
+  .card h3{font-size:26px;margin-bottom:14px}
+  .card p{color:var(--muted);font-size:16px}
+  .card p+p{margin-top:12px}
+
+  /* Governance */
+  .gov{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:56px 0}
+  .gov .row{display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:start}
+  .gov h2{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .gov ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+  .gov li{padding-left:22px;position:relative;font-size:16px}
+  .gov li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue);animation:dot 2.6s ease-in-out infinite}
+  .gov li:nth-child(2)::before{animation-delay:.4s}.gov li:nth-child(3)::before{animation-delay:.8s}.gov li:nth-child(4)::before{animation-delay:1.2s}
+  @keyframes dot{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.6)}60%{box-shadow:0 0 0 8px rgba(37,99,235,0)}}
+
+  /* Videos: wider container, featured first video */
+  .videos .wrap{max-width:1280px}
+  .videos h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:12px}
+  .videos p.lead{color:var(--muted);margin-bottom:44px;max-width:640px}
+  .vgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .video-card:first-child{grid-column:1 / -1}
+  .video-card .frame{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 30%,#1b2a52,#0B0E17 70%);border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5);transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+  .video-card .frame:hover{transform:translateY(-6px) scale(1.01);border-color:var(--blue);box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 40px rgba(37,99,235,.25)}
+  .video-card .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .4s}
+  .video-card .frame:hover img{transform:scale(1.05)}
+  .video-card .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-card .play{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(to top,rgba(11,14,23,.55),transparent 55%);border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .video-card .play span{width:88px;height:88px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--ease);animation:ring 2.4s ease-out infinite}
+  .video-card:first-child .play span{width:112px;height:112px}
+  .video-card .play:hover span{transform:scale(1.12)}
+  .video-card .play span::after{content:"";margin-left:7px;border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,99,235,.65)}100%{box-shadow:0 0 0 34px rgba(37,99,235,0)}}
+  .video-card .meta{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+  .video-card .cap{font-family:var(--mono);font-size:15px;color:var(--parchment)}
+  .video-card .yt{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;transition:color .2s}
+  .video-card .yt:hover{color:var(--gold)}
+
+  /* CTA */
+  .cta{position:relative;overflow:hidden;background:var(--panel);border-top:1px solid var(--line);text-align:center}
+  .cta::before{content:"";position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px 0 0 -450px;background:conic-gradient(from 0deg,rgba(37,99,235,.28),rgba(232,163,61,.18),rgba(37,99,235,.28));filter:blur(90px);animation:spin 22s linear infinite;pointer-events:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cta h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:28px}
+  .tagline{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,26px);color:var(--gold);margin-top:32px}
+  footer{padding:32px 0;color:var(--muted);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+  footer .tag{color:var(--gold);font-family:var(--serif);font-style:italic}
+
+  @media (max-width:860px){
+    section{padding:64px 0}.hero{padding:80px 0 64px}
+    .beats,.grid3,.vgrid{grid-template-columns:1fr}
+    .video-card:first-child{grid-column:auto}
+    .gov .row{grid-template-columns:1fr;gap:20px}.gov ul{grid-template-columns:1fr}
+    .video-card .play span,.video-card:first-child .play span{width:76px;height:76px}
+    .video-card .play span::after{border-left-width:22px;border-top-width:14px;border-bottom-width:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .js .reveal{opacity:1;transform:none}
+    .js .beats li::before{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <!-- The site's own logo mark and wordmark, as in the header of every parlehub.com page. -->
+    <a class="logo" href="https://parlehub.com" aria-label="Parlé home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span><span class="word">Parlé</span></a>
+    <a class="btn" href="mailto:kyle@parlehub.com?subject=Parl%C3%A9%20for%20service%20firms">Reach out to Kyle</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="bg" aria-hidden="true">
+      <div class="grid"></div>
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+    </div>
+    <div class="wrap">
+      <!-- WEB TEAM: text only. Do not add the firm's logo without the firm's clearance, and do not add words such as "partner" or "official". -->
+      <p class="prepared">Prepared for RSM</p>
+      <p class="eyebrow">AI operating system · for service firms</p>
+      <h1>The AI operating system for <em>service firms</em></h1>
+      <p class="sub">One workspace where the team's AI work is shared, tracked by project and kept within scope.</p>
+      <a class="btn pulse" href="mailto:kyle@parlehub.com?subject=Parl%C3%A9%20for%20service%20firms">Reach out to Kyle</a>
+    </div>
+  </section>
+
+  <section class="story">
+    <div class="wrap">
+      <h2 class="reveal">RSM is using AI. Can RSM <em>see the work</em>?</h2>
+      <ol class="beats">
+        <li class="reveal" style="--d:.05s"><span>01</span>Work sits in personal chats where nobody else can find it.</li>
+        <li class="reveal" style="--d:.2s"><span>02</span>Spend and usage can't be tied back to a client or matter.</li>
+        <li class="reveal" style="--d:.35s"><span>03</span>Scope drifts because nothing stops it.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="pillars">
+    <div class="wrap">
+      <h2 class="reveal">Parlé turns that into <em>one operating system</em></h2>
+      <div class="grid3">
+        <article class="card reveal" style="--d:.05s">
+          <p class="num">01 · Shared context</p>
+          <h3>Standardize the work</h3>
+          <p>Shared project threads every team member can see, with real-time presence, keyword and semantic search, and the ability to promote a personal chat into a shared project.</p>
+          <p>The full exchange, question, reply and model, stays in the thread. Real tool calls against the project's own files ground the work in your documents.</p>
+        </article>
+        <article class="card reveal" style="--d:.2s">
+          <p class="num">02 · Cost allocation</p>
+          <h3>Track the work</h3>
+          <p>Every project carries your own project code, such as a matter number, cost center or expense code, straight through to the export.</p>
+          <p>Spend and token usage break down by project, person, provider or model over any date range.</p>
+        </article>
+        <article class="card reveal" style="--d:.35s">
+          <p class="num">03 · Control</p>
+          <h3>Manage scope</h3>
+          <p>Give each project a monthly cap, a lifetime cap, or both, in USD, GBP, EUR or CAD.</p>
+          <p>Pre-flight enforcement blocks a send before it takes the project past a cap, an 80% warning shows before a cap is hit, and anyone who is blocked can request a higher limit from the notice.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gov" aria-labelledby="gov-title">
+    <div class="wrap row reveal">
+      <h2 id="gov-title">Governance</h2>
+      <ul>
+        <li>Single sign-on via Microsoft Entra ID or Google Workspace</li>
+        <li>Files stay in your own SharePoint or Google Drive</li>
+        <li>An append-only audit log</li>
+        <li>Role-based access at the org and project level</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="videos" id="videos">
+    <div class="wrap">
+      <h2 class="reveal">See it <em>in action</em></h2>
+      <p class="lead reveal" style="--d:.1s">Short videos from the Parlé channel. Press play to watch here, or open any video on YouTube.</p>
+      <div class="vgrid">
+
+        <!-- WEB TEAM / KYLE: replace each caption with the video's real title once confirmed. -->
+        <div class="video-card reveal" data-id="jbldLDfhGWQ" data-title="Parlé product video 1">
+          <div class="frame">
+            <img src="https://i.ytimg.com/vi/jbldLDfhGWQ/hqdefault.jpg" alt="" loading="lazy">
+            <button class="play" type="button" aria-label="Play Parlé product video 1"><span></span></button>
+          </div>
+          <div class="meta">
+            <p class="cap">Video 1</p>
+            <a class="yt" href="https://www.youtube.com/watch?v=jbldLDfhGWQ" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+
+        <div class="video-card reveal" style="--d:.1s" data-id="wtNeUX3-5l0" data-title="Parlé product video 2">
+          <div class="frame">
+            <img src="https://i.ytimg.com/vi/wtNeUX3-5l0/hqdefault.jpg" alt="" loading="lazy">
+            <button class="play" type="button" aria-label="Play Parlé product video 2"><span></span></button>
+          </div>
+          <div class="meta">
+            <p class="cap">Video 2</p>
+            <a class="yt" href="https://www.youtube.com/watch?v=wtNeUX3-5l0" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+
+        <div class="video-card reveal" style="--d:.2s" data-id="fsb7tAwU-rU" data-title="Parlé product video 3">
+          <div class="frame">
+            <img src="https://i.ytimg.com/vi/fsb7tAwU-rU/hqdefault.jpg" alt="" loading="lazy">
+            <button class="play" type="button" aria-label="Play Parlé product video 3"><span></span></button>
+          </div>
+          <div class="meta">
+            <p class="cap">Video 3</p>
+            <a class="yt" href="https://www.youtube.com/watch?v=fsb7tAwU-rU" target="_blank" rel="noopener">Watch on YouTube</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <h2>Ready to <em>see it</em>?</h2>
+      <a class="btn pulse" href="mailto:kyle@parlehub.com?subject=Parl%C3%A9%20for%20service%20firms">Reach out to Kyle at parlehub.com.</a>
+      <p class="tagline">Think together, spend wisely.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Parlé · <span class="tag">Think together, spend wisely.</span></div>
+</footer>
+
+<script>
+  (function () {
+    // Videos: the YouTube player loads only after a click. If the page is opened as a local file
+    // (file://), YouTube refuses to play embeds, so open the video on YouTube instead.
+    document.querySelectorAll('.video-card').forEach(function (card) {
+      var btn = card.querySelector('.play');
+      btn.addEventListener('click', function () {
+        var id = card.dataset.id;
+        if (location.protocol !== 'http:' && location.protocol !== 'https:') {
+          window.open('https://www.youtube.com/watch?v=' + id, '_blank', 'noopener');
+          return;
+        }
+        var frame = card.querySelector('.frame');
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + id +
+          '?autoplay=1&rel=0&playsinline=1&origin=' + encodeURIComponent(location.origin);
+        iframe.title = card.dataset.title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        frame.innerHTML = '';
+        frame.appendChild(iframe);
+      });
+    });
+
+    // Scroll reveal
+    var items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+    } else {
+      items.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Card spotlight that follows the pointer
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // Scroll progress bar
+    var bar = document.getElementById('progress');
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, window.scrollY / h) : 0) + ')';
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+</body>
+</html>
