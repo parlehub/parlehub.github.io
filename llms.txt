@@ -110,7 +110,7 @@ auditable — rather than spread across individual accounts under terms nobody r
 - **Business Elite** — $38 per seat per month, 20-seat minimum. Everything in Business, plus
   organization knowledge, Research Tasks, Live Artifacts and Microsoft Teams.
 - **Enterprise** — custom pricing, 50-seat minimum. Everything in Business Elite, plus extra
-  compliance and integration options.
+  compliance and integration options, and a professional service to set up agents and workflows.
 
 Subscription pricing is separate from model spend. Model usage is billed either on the
 organization's own provider contract (bring your own key) or per token against a credit balance
